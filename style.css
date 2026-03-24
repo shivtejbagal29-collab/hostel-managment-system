@@ -1,0 +1,221 @@
+/* ================= ROOT ================= */
+:root {
+    --primary: #0ea5e9;
+    --secondary: #22c55e;
+
+    --bg-light: #f4f7fb;
+    --card-bg: rgba(255,255,255,0.95);
+
+    --border: rgba(0,0,0,0.1);
+
+    --text-main: #000000;
+    --text-dim: #444;
+
+    --transition: all 0.3s ease;
+}
+
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ================= BODY ================= */
+body {
+    background: linear-gradient(135deg, #22c55e, #0ea5e9);
+    min-height: 100vh;
+    color: black;
+}
+
+/* ================= SIDEBAR ================= */
+.menu {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+
+    padding: 20px;
+
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(20px);
+
+    border-right: 1px solid var(--border);
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* Sidebar buttons */
+.menu button {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+/* ================= MAIN ================= */
+.dashboard-body {
+    margin-left: 250px;
+    padding: 25px;
+}
+
+/* ================= GRID ================= */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* ================= CARD ================= */
+.card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 20px;
+
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+/* Ensure BLACK text everywhere */
+.card *,
+label,
+p,
+h1, h2, h3, h4 {
+    color: black !important;
+}
+
+/* ================= INPUT ================= */
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+
+    border-radius: 8px;
+    border: 1px solid var(--border);
+
+    background: white;
+    color: black;
+}
+
+/* ================= BUTTON ================= */
+button {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+
+    background: linear-gradient(135deg, #22c55e, #0ea5e9);
+    color: white;
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+/* Hover */
+button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+/* Outline button */
+.btn-outline {
+    background: white;
+    border: 1px solid black;
+    color: black;
+}
+
+/* ================= BUTTON ROW (LEFT ALIGN) ================= */
+.button-row {
+    display: flex;
+    justify-content: flex-start;  /* LEFT ALIGN */
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Prevent full width buttons */
+td button {
+    width: auto !important;
+}
+
+/* ================= TABLE ================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+/* Header */
+th {
+    text-align: left;
+    padding: 10px;
+    background: #e5e7eb;
+    color: black;
+}
+
+/* Table cells */
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+
+    text-align: left;
+    vertical-align: middle;
+    color: black;
+}
+
+/* Last column (actions) */
+td:last-child {
+    text-align: left;
+}
+
+/* ================= IMAGE ================= */
+img {
+    border-radius: 50%;
+}
+
+/* ================= SCROLL FIX ================= */
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+}
+
+.dashboard-body {
+    overflow-y: auto;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+
+    .menu {
+        width: 100%;
+        height: auto;
+        position: relative;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .menu button {
+        width: auto;
+    }
+
+    .dashboard-body {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .grid-container {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
